@@ -1,0 +1,241 @@
+{
+  "format": "unfold-parts/0.1",
+  "model": {
+    "file": "heart/heart-with-vessels.glb",
+    "unit": "meter",
+    "center": [0.01873, 0.46982, 0.0305],
+    "attribution": "HRA 3D Reference Organ (Heart, Male, v1.3), HuBMAP, CC BY 4.0; BodyParts3D, © The Database Center for Life Science, CC BY 4.0"
+  },
+  "beat": {
+    "bpm": 75,
+    "comment": "一个心动周期按 0.8 秒：心房收缩 0–0.1，心室收缩 0.1–0.4（开始时第一心音），全心舒张 0.4–0.8（开始时第二心音）",
+    "sounds": {"s1": "heart/audio/s1.wav", "s2": "heart/audio/s2.wav"}
+  },
+  "parts": [
+    {
+      "id": "right_atrium",
+      "node": "VH_M_right_cardiac_atrium",
+      "name": {"zh": "右心房", "en": "Right atrium"},
+      "group": "chamber",
+      "summary": {"zh": "接收上、下腔静脉送回来的缺氧血，再把血送进右心室。", "en": "Receives deoxygenated blood from the venae cavae and passes it to the right ventricle."},
+      "bounds": {"min": [-0.04345, 0.43301, 0.00297], "max": [0.0087, 0.52881, 0.06578]},
+      "beat": "atrium",
+      "explode": {"1": [-0.0441, 0.0088, 0.0], "2": [-0.0588, 0.0118, 0.0]}
+    },
+    {
+      "id": "right_ventricle",
+      "node": "VH_M_heart_right_ventricle",
+      "name": {"zh": "右心室", "en": "Right ventricle"},
+      "group": "chamber",
+      "summary": {"zh": "把缺氧血经肺动脉泵到肺里去换气（肺循环）。", "en": "Pumps deoxygenated blood into the pulmonary trunk toward the lungs."},
+      "bounds": {"min": [-0.0239, 0.42337, 0.02484], "max": [0.05922, 0.52105, 0.09019]},
+      "beat": "ventricle",
+      "explode": {"1": [-0.0167, -0.0383, 0.0167], "2": [-0.0223, -0.051, 0.0223]}
+    },
+    {
+      "id": "left_atrium",
+      "node": "VH_M_left_cardiac_atrium",
+      "name": {"zh": "左心房", "en": "Left atrium"},
+      "group": "chamber",
+      "summary": {"zh": "接收肺静脉送回来的含氧血，再把血送进左心室。", "en": "Receives oxygenated blood from the pulmonary veins and passes it to the left ventricle."},
+      "bounds": {"min": [-0.03211, 0.45656, -0.01503], "max": [0.04085, 0.52871, 0.03194]},
+      "beat": "atrium",
+      "explode": {"1": [0.0124, 0.0414, -0.0124], "2": [0.0166, 0.0552, -0.0166]}
+    },
+    {
+      "id": "left_ventricle",
+      "node": "VH_M_heart_left_ventricle",
+      "name": {"zh": "左心室", "en": "Left ventricle"},
+      "group": "chamber",
+      "summary": {"zh": "把含氧血经主动脉泵向全身（体循环），所以壁最厚。", "en": "Pumps oxygenated blood into the aorta for the whole body; its wall is the thickest."},
+      "bounds": {"min": [0.00454, 0.42589, -0.00484], "max": [0.0809, 0.50271, 0.08777]},
+      "beat": "ventricle",
+      "explode": {"1": [0.0418, -0.0167, 0.0], "2": [0.0557, -0.0223, 0.0]}
+    },
+    {
+      "id": "tricuspid_valve",
+      "node": "VH_M_tricuspid_valve",
+      "name": {"zh": "三尖瓣", "en": "Tricuspid valve"},
+      "group": "valve",
+      "sound": "s1",
+      "summary": {"zh": "右心房和右心室之间的瓣膜，有三片瓣叶，防止血液倒流回右心房。", "en": "Between the right atrium and right ventricle; three leaflets."},
+      "bounds": {"min": [-0.02436, 0.43685, 0.02689], "max": [0.01337, 0.48304, 0.06449]},
+      "explode": {"1": [0.0, 0.0, 0.0], "2": [-0.0094, -0.0037, 0.0081]}
+    },
+    {
+      "id": "pulmonary_valve",
+      "node": "VH_M_pulmonary_valve",
+      "name": {"zh": "肺动脉瓣", "en": "Pulmonary valve"},
+      "group": "valve",
+      "sound": "s2",
+      "summary": {"zh": "右心室和肺动脉之间的瓣膜，防止血液倒流回右心室。", "en": "Between the right ventricle and the pulmonary trunk."},
+      "bounds": {"min": [0.00437, 0.49639, 0.03077], "max": [0.03008, 0.52061, 0.05379]},
+      "explode": {"1": [0.0, 0.0, 0.0], "2": [0.0054, 0.0295, 0.008]}
+    },
+    {
+      "id": "mitral_valve",
+      "node": "VH_M_mitral_valve",
+      "name": {"zh": "二尖瓣", "en": "Mitral valve"},
+      "group": "valve",
+      "sound": "s1",
+      "summary": {"zh": "左心房和左心室之间的瓣膜，有两片瓣叶。它关闭是第一心音“咚”的主要来源之一。", "en": "Between the left atrium and left ventricle; two leaflets."},
+      "bounds": {"min": [0.00437, 0.45653, -0.00354], "max": [0.04097, 0.49761, 0.02692]},
+      "explode": {"1": [0.0, 0.0, 0.0], "2": [0.0097, 0.0049, -0.016]}
+    },
+    {
+      "id": "aortic_valve",
+      "node": "VH_M_aortic_valve",
+      "name": {"zh": "主动脉瓣", "en": "Aortic valve"},
+      "group": "valve",
+      "sound": "s2",
+      "summary": {"zh": "左心室和主动脉之间的瓣膜。它关闭是第二心音“哒”的主要来源之一。", "en": "Between the left ventricle and the aorta."},
+      "bounds": {"min": [-0.00552, 0.48652, 0.01791], "max": [0.01915, 0.51193, 0.03937]},
+      "explode": {"1": [0.0, 0.0, 0.0], "2": [-0.005, 0.0307, -0.0049]}
+    },
+    {
+      "id": "interventricular_septum",
+      "node": "VH_M_interventricular_septum",
+      "name": {"zh": "室间隔", "en": "Interventricular septum"},
+      "group": "wall",
+      "summary": {"zh": "把左、右心室隔开的肌肉墙。", "en": "The muscular wall separating the two ventricles."},
+      "bounds": {"min": [0.00664, 0.42701, 0.01675], "max": [0.05851, 0.4995, 0.08352]},
+      "beat": "ventricle",
+      "explode": {"1": [0.0, 0.0, 0.0], "2": [0.0111, -0.0153, 0.0158]}
+    },
+    {
+      "id": "papillary_anterior",
+      "node": "VH_M_papillary_muscle_of_heart_anterior",
+      "name": {"zh": "前乳头肌", "en": "Anterior papillary muscle"},
+      "group": "papillary",
+      "bounds": {"min": [0.00733, 0.44579, 0.06895], "max": [0.03058, 0.46023, 0.08533]},
+      "beat": "ventricle",
+      "label": false,
+      "explode": {"1": [0.0, 0.0, 0.0], "2": [-0.0051, -0.0214, 0.0109]}
+    },
+    {
+      "id": "papillary_anterolateral",
+      "node": "VH_M_papillary_muscle_of_heart_anterolateral",
+      "name": {"zh": "前外侧乳头肌", "en": "Anterolateral papillary muscle"},
+      "group": "papillary",
+      "bounds": {"min": [0.03085, 0.45504, 0.02345], "max": [0.0601, 0.48362, 0.0604]},
+      "beat": "ventricle",
+      "explode": {"1": [0.0, 0.0, 0.0], "2": [0.0071, -0.0142, -0.0057]}
+    },
+    {
+      "id": "papillary_medial",
+      "node": "VH_M_papillary_muscle_of_heart_medial",
+      "name": {"zh": "内侧乳头肌", "en": "Medial papillary muscle"},
+      "group": "papillary",
+      "bounds": {"min": [0.02125, 0.44091, 0.05031], "max": [0.02756, 0.44704, 0.05881]},
+      "beat": "ventricle",
+      "label": false,
+      "explode": {"1": [0.0, 0.0, 0.0], "2": [-0.0065, -0.0321, -0.0004]}
+    },
+    {
+      "id": "papillary_posterior",
+      "node": "VH_M_papillary_muscle_of_heart_posterior",
+      "name": {"zh": "后乳头肌", "en": "Posterior papillary muscle"},
+      "group": "papillary",
+      "bounds": {"min": [0.00838, 0.43142, 0.05532], "max": [0.01678, 0.43687, 0.06216]},
+      "beat": "ventricle",
+      "label": false,
+      "explode": {"1": [0.0, 0.0, 0.0], "2": [-0.0082, -0.0306, 0.0019]}
+    },
+    {
+      "id": "papillary_posteromedial",
+      "node": "VH_M_papillary_muscle_of_heart_posteromedial",
+      "name": {"zh": "后内侧乳头肌", "en": "Posteromedial papillary muscle"},
+      "group": "papillary",
+      "bounds": {"min": [0.03184, 0.45197, 0.02508], "max": [0.05907, 0.46455, 0.05875]},
+      "beat": "ventricle",
+      "label": false,
+      "explode": {"1": [0.0, 0.0, 0.0], "2": [0.0089, -0.0184, -0.0072]}
+    },
+    {
+      "id": "aorta",
+      "node": "BP3D_aorta",
+      "name": {"zh": "主动脉", "en": "Aorta"},
+      "group": "vessel",
+      "bounds": {"min": [-0.00901, 0.40159, -0.02999], "max": [0.0332, 0.54526, 0.05401]},
+      "explode": {"1": [0.0418, -0.0167, 0.0], "2": [0.0507, -0.0196, -0.0139]}
+    },
+    {
+      "id": "pulmonary_trunk",
+      "node": "BP3D_pulmonary_trunk",
+      "name": {"zh": "肺动脉干", "en": "Pulmonary trunk"},
+      "group": "vessel",
+      "bounds": {"min": [0.00769, 0.49727, 0.03522], "max": [0.03662, 0.53095, 0.07498]},
+      "explode": {"1": [-0.0167, -0.0383, 0.0167], "2": [-0.0213, -0.0379, 0.0296]}
+    },
+    {
+      "id": "left_pulmonary_artery",
+      "node": "BP3D_left_pulmonary_artery",
+      "name": {"zh": "左肺动脉", "en": "Left pulmonary artery"},
+      "group": "vessel",
+      "bounds": {"min": [0.01109, 0.48907, -0.00982], "max": [0.05655, 0.53153, 0.07811]},
+      "label": false,
+      "explode": {"1": [-0.0167, -0.0383, 0.0167], "2": [-0.0171, -0.037, 0.0236]}
+    },
+    {
+      "id": "right_pulmonary_artery",
+      "node": "BP3D_right_pulmonary_artery",
+      "name": {"zh": "右肺动脉", "en": "Right pulmonary artery"},
+      "group": "vessel",
+      "bounds": {"min": [-0.03047, 0.4927, 0.00397], "max": [0.03189, 0.53122, 0.04917]},
+      "label": false,
+      "explode": {"1": [-0.0167, -0.0383, 0.0167], "2": [-0.0282, -0.0373, 0.021]}
+    },
+    {
+      "id": "pulmonary_veins",
+      "node": "BP3D_pulmonary_veins",
+      "name": {"zh": "肺静脉", "en": "Pulmonary veins"},
+      "group": "vessel",
+      "bounds": {"min": [-0.03817, 0.44886, -0.01193], "max": [0.07823, 0.53874, 0.06842]},
+      "explode": {"1": [0.0124, 0.0414, -0.0124], "2": [0.0174, 0.0701, -0.018]}
+    },
+    {
+      "id": "superior_vena_cava",
+      "node": "BP3D_superior_vena_cava",
+      "name": {"zh": "上腔静脉", "en": "Superior vena cava"},
+      "group": "vessel",
+      "bounds": {"min": [-0.02663, 0.51108, 0.02153], "max": [-0.00556, 0.54254, 0.04314]},
+      "explode": {"1": [-0.0441, 0.0088, 0.0], "2": [-0.0667, 0.0246, 0.0004]}
+    },
+    {
+      "id": "inferior_vena_cava",
+      "node": "BP3D_inferior_vena_cava",
+      "name": {"zh": "下腔静脉", "en": "Inferior vena cava"},
+      "group": "vessel",
+      "bounds": {"min": [-0.02228, 0.39439, 0.02143], "max": [-0.00057, 0.43419, 0.04266]},
+      "explode": {"1": [-0.0441, 0.0088, 0.0], "2": [-0.066, -0.0014, 0.0004]}
+    },
+    {
+      "id": "right_coronary_artery",
+      "node": "BP3D_right_coronary_artery",
+      "name": {"zh": "右冠状动脉", "en": "Right coronary artery"},
+      "group": "coronary",
+      "bounds": {"min": [-0.02013, 0.4223, 0.01071], "max": [0.06938, 0.49983, 0.09099]},
+      "beat": "ventricle",
+      "explode": {"1": [-0.0167, -0.0383, 0.0167], "2": [-0.0172, -0.0587, 0.0401]}
+    },
+    {
+      "id": "left_coronary_artery",
+      "node": "BP3D_left_coronary_artery",
+      "name": {"zh": "左冠状动脉", "en": "Left coronary artery"},
+      "group": "coronary",
+      "bounds": {"min": [0.02034, 0.42733, 0.00961], "max": [0.07376, 0.50061, 0.08829]},
+      "beat": "ventricle",
+      "explode": {"1": [0.0418, -0.0167, 0.0], "2": [0.0722, -0.0257, 0.0108]}
+    },
+    {
+      "id": "cardiac_veins",
+      "node": "BP3D_cardiac_veins",
+      "name": {"zh": "心静脉", "en": "Cardiac veins"},
+      "group": "coronary",
+      "bounds": {"min": [-0.01949, 0.42216, 0.00348], "max": [0.07298, 0.49485, 0.07464]},
+      "beat": "ventricle",
+      "label": false,
+      "explode": {"1": [0.0418, -0.0167, 0.0], "2": [0.0655, -0.0362, 0.0105]}
+    }
+  ]
+}
